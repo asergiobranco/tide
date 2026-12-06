@@ -5,11 +5,11 @@ build-backend = "hatchling.build"
 [project]
 name = "tide"
 dynamic = ["version"]
-description = 'The following project aims to create a nice and interactive IDE that anyone can run in the terminal. '
+description = "A terminal-based IDE built with Textual, designed for developers who work in terminal-only environments."
 readme = "README.md"
 requires-python = ">=3.8"
 license = "MIT"
-keywords = []
+keywords = ["ide", "terminal", "textual", "tui", "editor", "pty"]
 authors = [
   { name = "asergio.branco", email = "asergio.branco@localhost.local" },
 ]
@@ -33,9 +33,10 @@ dependencies = [
 tide = "tide.__main__:main"
 
 [project.urls]
-Documentation = "https://github.com/asergio.branco/text-ide#readme"
-Issues = "https://github.com/asergio.branco/text-ide/issues"
-Source = "https://github.com/asergio.branco/text-ide"
+Homepage = "https://github.com/asergio.branco/tide"
+Documentation = "https://github.com/asergio.branco/tide#readme"
+Issues = "https://github.com/asergio.branco/tide/issues"
+Source = "https://github.com/asergio.branco/tide"
 
 [tool.hatch.version]
 path = "src/tide/__about__.py"

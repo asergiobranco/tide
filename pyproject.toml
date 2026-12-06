@@ -11,7 +11,7 @@ requires-python = ">=3.8"
 license = "MIT"
 keywords = ["ide", "terminal", "textual", "tui", "editor", "pty"]
 authors = [
-  { name = "asergio.branco", email = "asergio.branco@gmail.com" },
+  { name = "asergio.branco" },
 ]
 classifiers = [
   "Development Status :: 4 - Beta",

@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tide"
+dynamic = ["version"]
+description = 'The following project aims to create a nice and interactive IDE that anyone can run in the terminal. '
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+keywords = []
+authors = [
+  { name = "asergio.branco", email = "asergio.branco@localhost.local" },
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.8",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+]
+dependencies = [
+    "pyte>=0.8.2",
+    "textual>=0.73.0",
+]
+
+[project.scripts]
+tide = "tide.__main__:main"
+
+[project.urls]
+Documentation = "https://github.com/asergio.branco/text-ide#readme"
+Issues = "https://github.com/asergio.branco/text-ide/issues"
+Source = "https://github.com/asergio.branco/text-ide"
+
+[tool.hatch.version]
+path = "src/tide/__about__.py"
+
+[tool.hatch.envs.types]
+extra-dependencies = [
+  "mypy>=1.0.0",
+]
+[tool.hatch.envs.types.scripts]
+check = "mypy --install-types --non-interactive {args:src/tide tests}"
+
+[tool.coverage.run]
+source_pkgs = ["tide", "tests"]
+branch = true
+parallel = true
+omit = [
+  "src/tide/__about__.py",
+]
+
+[tool.coverage.paths]
+tide = ["src/tide", "*/text-ide/src/tide"]
+tests = ["tests", "*/text-ide/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+  "no cov",
+  "if __name__ == .__main__.:",
+  "if TYPE_CHECKING:",
+]
